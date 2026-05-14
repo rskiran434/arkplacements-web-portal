@@ -1,0 +1,38 @@
+{
+  "updatedAt": "2026-05-10T02:51:36.368Z",
+  "jobs": [
+    {
+      "id": "job-1778381496355-zmm25r",
+      "title": "Frontend Developer",
+      "meta": "React | 2 yrs | Ready in 15 days",
+      "type": "Hybrid",
+      "description": "React interfaces, responsive layouts, API integration, and testing.",
+      "postedAt": "2026-05-10T09:30:00+05:30",
+      "initials": "FD",
+      "match": 92,
+      "tone": "default"
+    },
+    {
+      "id": "job-1778381496355-b9kq4l",
+      "title": "HR Executive",
+      "meta": "Payroll | Onboarding | Screening",
+      "type": "Entry level",
+      "description": "Sourcing, screening, interview scheduling, and candidate follow-up.",
+      "postedAt": "2026-05-10T09:00:00+05:30",
+      "initials": "HR",
+      "match": 84,
+      "tone": "mint"
+    },
+    {
+      "id": "job-1778381496355-217xr7",
+      "title": "Sales Associate",
+      "meta": "B2B | Field sales | CRM",
+      "type": "On site",
+      "description": "Field sales, customer visits, CRM updates, and target ownership.",
+      "postedAt": "2026-05-10T08:30:00+05:30",
+      "initials": "SA",
+      "match": 78,
+      "tone": "coral"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "name": "arkplacements-portal",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Arkplacements web portal",
+  "main": "server.js",
+  "dependencies": {
+    "@aws-sdk/client-dynamodb": "^3.817.0",
+    "@aws-sdk/lib-dynamodb": "^3.817.0"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "check": "node --check server.js && node --check script.js && node --check admin.js && node --check candidate.js && node --check candidate-signup.js && node --check employer-signup.js && node --check college-signup.js"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

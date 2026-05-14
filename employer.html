@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Employer Portal | arkplacements</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="index.html#top" aria-label="arkplacements home">
+        <span class="brand-mark">A</span>
+        <span>arkplacements</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="openings.html">Jobs</a>
+        <a href="services.html">Services</a>
+        <a href="process.html">Process</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <a class="header-action" href="employer.html">Employer login</a>
+    </header>
+
+    <main>
+      <section class="candidate-hero employer-hero">
+        <div>
+          <p class="eyebrow">Employer portal</p>
+          <h1>Manage hiring requests and shortlisted talent.</h1>
+          <p>
+            Sign in to review hiring requirements, screened candidates,
+            interview coordination, and offer-stage follow-ups.
+          </p>
+        </div>
+        <form
+          class="auth-panel"
+          data-auth-form
+          data-auth-key="arkEmployerSignedIn"
+          data-auth-email="employer@arkplacements.com"
+          data-auth-password="employer123"
+        >
+          <h2>Employer login</h2>
+          <label>
+            Work email
+            <input type="email" name="email" placeholder="hr@company.com" required />
+          </label>
+          <label>
+            Password
+            <input type="password" name="password" placeholder="Enter password" required />
+          </label>
+          <div class="auth-actions">
+            <button type="submit">Sign in</button>
+            <a class="auth-secondary-button" href="employer-signup.html">Sign up</a>
+          </div>
+          <p class="auth-note" data-auth-note>
+            Demo login: employer@arkplacements.com / employer123
+          </p>
+        </form>
+      </section>
+
+      <section class="candidate-dashboard" data-auth-dashboard hidden>
+        <div class="dashboard-top">
+          <div>
+            <p class="eyebrow">Signed in</p>
+            <h2>Employer workspace</h2>
+          </div>
+          <button type="button" data-logout>Sign out</button>
+        </div>
+        <div class="candidate-grid">
+          <article>
+            <span>Requirement</span>
+            <strong>Share open roles</strong>
+            <p>Add role title, skills, budget, location, work mode, and timeline.</p>
+          </article>
+          <article>
+            <span>Shortlist</span>
+            <strong>Review screened profiles</strong>
+            <p>See candidate fit, availability, experience, and interview readiness.</p>
+          </article>
+          <article>
+            <span>Interviews</span>
+            <strong>Coordinate schedules</strong>
+            <p>Track interview rounds, feedback, next steps, and pending decisions.</p>
+          </article>
+          <article>
+            <span>Offers</span>
+            <strong>Close hiring faster</strong>
+            <p>Manage offer communication, joining dates, and final follow-ups.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>arkplacements</span>
+      <span>Placement and recruitment support</span>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>

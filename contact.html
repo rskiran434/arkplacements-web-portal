@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact | arkplacements</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="index.html#top" aria-label="arkplacements home">
+        <span class="brand-mark">A</span>
+        <span>arkplacements</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="openings.html">Jobs</a>
+        <a href="services.html">Services</a>
+        <a href="process.html">Process</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <a class="header-action" href="admin.html">Admin login</a>
+    </header>
+
+    <main>
+      <section class="contact-page-hero">
+        <div>
+          <p class="eyebrow">Contact</p>
+          <h1>Reach arkplacements for jobs, hiring, or campus drives.</h1>
+          <p>
+            Share your profile, hiring requirement, or placement drive details.
+            The team can respond with the next practical step.
+          </p>
+        </div>
+        <div class="contact-methods" aria-label="Contact methods">
+          <article>
+            <span>Email</span>
+            <strong class="contact-email">hello@arkplacements.com</strong>
+          </article>
+          <article>
+            <span>Phone</span>
+            <strong class="contact-phone">+91 98765 43210</strong>
+          </article>
+          <article>
+            <span>Hours</span>
+            <strong class="contact-hours">Mon to Sat, 10 AM to 6 PM</strong>
+          </article>
+        </div>
+      </section>
+
+      <section class="contact-page-grid">
+        <form class="contact-form contact-page-form">
+          <label>
+            Name
+            <input type="text" name="name" placeholder="Your name" />
+          </label>
+          <label>
+            Email or phone
+            <input type="text" name="contact" placeholder="you@example.com" />
+          </label>
+          <label>
+            I am looking for
+            <select name="need">
+              <option>Job opportunities</option>
+              <option>Hiring support</option>
+              <option>Campus placement support</option>
+            </select>
+          </label>
+          <label>
+            Message
+            <textarea name="message" rows="5" placeholder="Share the role, skills, city, or timeline"></textarea>
+          </label>
+          <button type="submit">Send enquiry</button>
+          <p class="form-note" role="status"></p>
+        </form>
+
+        <aside class="map-service" aria-label="Map service area">
+          <div class="map-canvas">
+            <span class="map-road horizontal"></span>
+            <span class="map-road vertical"></span>
+            <span class="map-road diagonal"></span>
+            <span class="map-pin main">A</span>
+            <span class="map-pin small one"></span>
+            <span class="map-pin small two"></span>
+            <span class="map-pin small three"></span>
+          </div>
+          <div class="map-details">
+            <p class="eyebrow">Map service</p>
+            <h2>Placement support across nearby hiring hubs.</h2>
+            <p>
+              Use this area for the office map, service cities, or Google Maps
+              embed once the exact office address is available.
+            </p>
+            <ul>
+              <li>Candidate counselling</li>
+              <li>Employer hiring meetings</li>
+              <li>Campus placement coordination</li>
+            </ul>
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <footer>
+      <span>arkplacements</span>
+      <span>Placement and recruitment support</span>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>

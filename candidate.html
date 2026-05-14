@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Candidate Portal | arkplacements</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="index.html#top" aria-label="arkplacements home">
+        <span class="brand-mark">A</span>
+        <span>arkplacements</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="openings.html">Jobs</a>
+        <a href="services.html">Services</a>
+        <a href="process.html">Process</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <a class="header-action" href="candidate.html">Candidate login</a>
+    </header>
+
+    <main>
+      <section class="candidate-hero" data-auth-shell>
+        <div>
+          <p class="eyebrow">Candidate portal</p>
+          <h1>Manage your placement journey with arkplacements.</h1>
+          <p>
+            Sign in to view candidate support, profile steps, interview prep,
+            and your next actions.
+          </p>
+        </div>
+        <form
+          class="auth-panel"
+          data-auth-form
+          data-auth-key="arkCandidateSignedIn"
+          data-auth-email="candidate@arkplacements.com"
+          data-auth-password="candidate123"
+        >
+          <h2>Candidate login</h2>
+          <label>
+            Email
+            <input type="email" name="email" placeholder="candidate@example.com" required />
+          </label>
+          <label>
+            Password
+            <input type="password" name="password" placeholder="Enter password" required />
+          </label>
+          <div class="auth-actions">
+            <button type="submit">Sign in</button>
+            <a class="auth-secondary-button" href="candidate-signup.html">Sign up</a>
+          </div>
+          <p class="auth-note" data-auth-note>
+            Demo login: candidate@arkplacements.com / candidate123
+          </p>
+        </form>
+      </section>
+
+      <section class="candidate-dashboard" data-auth-dashboard hidden>
+        <div class="dashboard-top">
+          <div>
+            <p class="eyebrow">Signed in</p>
+            <h2>Candidate workspace</h2>
+          </div>
+          <button type="button" data-logout>Sign out</button>
+        </div>
+        <div class="candidate-grid">
+          <article>
+            <span>Profile</span>
+            <strong>Complete your resume review</strong>
+            <p>Add skills, notice period, preferred city, and expected salary.</p>
+          </article>
+          <article>
+            <span>Openings</span>
+            <strong>Review matched roles</strong>
+            <p>Shortlist the jobs that match your skills and availability.</p>
+          </article>
+          <article>
+            <span>Preparation</span>
+            <strong>Get interview ready</strong>
+            <p>Practice role-specific answers and update your talking points.</p>
+          </article>
+          <article>
+            <span>Status</span>
+            <strong>Track next steps</strong>
+            <p>Keep interview schedules, feedback, and joining updates in one place.</p>
+          </article>
+        </div>
+
+        <section class="candidate-profile" aria-label="Fresher profile completion">
+          <div class="profile-top">
+            <div>
+              <p class="eyebrow">Fresher profile</p>
+              <h2>Complete your profile</h2>
+              <p>Fill the details below to generate an ATS-friendly fresher resume.</p>
+            </div>
+            <div class="profile-actions">
+              <button type="button" class="btn secondary" data-profile-generate>Generate resume</button>
+              <button type="button" class="btn primary" data-profile-save>Save profile</button>
+            </div>
+          </div>
+
+          <form class="profile-form" data-profile-form>
+            <div class="profile-section">
+              <h3>Basic</h3>
+              <div class="field-grid">
+                <label>
+                  Full name
+                  <input type="text" name="fullName" placeholder="Your full name" required />
+                </label>
+                <label>
+                  Email
+                  <input type="email" name="email" placeholder="you@example.com" required />
+                </label>
+                <label>
+                  Phone
+                  <input type="text" name="phone" placeholder="+91 ..." required />
+                </label>
+                <label>
+                  City
+                  <input type="text" name="city" placeholder="City" required />
+                </label>
+                <label>
+                  LinkedIn
+                  <input type="url" name="linkedin" placeholder="https://linkedin.com/in/..." />
+                </label>
+                <label>
+                  GitHub/Portfolio
+                  <input type="url" name="portfolio" placeholder="https://github.com/..." />
+                </label>
+              </div>
+            </div>
+
+            <div class="profile-section">
+              <h3>Target</h3>
+              <div class="field-grid">
+                <label>
+                  Desired role
+                  <input type="text" name="desiredRole" placeholder="Frontend Developer" required />
+                </label>
+                <label>
+                  Preferred location(s)
+                  <input type="text" name="locations" placeholder="Chennai, Bengaluru, Remote" required />
+                </label>
+                <label>
+                  Work mode
+                  <select name="workMode" required>
+                    <option>On site</option>
+                    <option>Hybrid</option>
+                    <option>Remote</option>
+                  </select>
+                </label>
+                <label>
+                  Availability / joining
+                  <input type="text" name="availability" placeholder="Immediate / Date" required />
+                </label>
+                <label>
+                  Expected salary (range)
+                  <input type="text" name="expectedSalary" placeholder="3.5 - 4.5 LPA" />
+                </label>
+                <label>
+                  Summary (2–4 lines)
+                  <textarea
+                    name="summary"
+                    rows="3"
+                    placeholder="A short summary of skills, strengths, and the role you want."
+                    required
+                  ></textarea>
+                </label>
+              </div>
+            </div>
+
+            <div class="profile-section">
+              <h3>Education</h3>
+              <div class="field-grid">
+                <label>
+                  Degree
+                  <input type="text" name="degree" placeholder="B.E / B.Tech / B.Sc" required />
+                </label>
+                <label>
+                  Specialization
+                  <input type="text" name="specialization" placeholder="CSE / IT / ECE" required />
+                </label>
+                <label>
+                  College / University
+                  <input type="text" name="college" placeholder="College name" required />
+                </label>
+                <label>
+                  Graduation year
+                  <input type="text" name="gradYear" placeholder="2026" required />
+                </label>
+                <label>
+                  CGPA / %
+                  <input type="text" name="score" placeholder="8.2 CGPA / 82%" />
+                </label>
+                <label>
+                  Relevant coursework (comma separated)
+                  <input type="text" name="coursework" placeholder="DBMS, OS, DSA..." />
+                </label>
+              </div>
+            </div>
+
+            <div class="profile-section">
+              <h3>Skills</h3>
+              <div class="field-grid">
+                <label>
+                  Languages
+                  <input type="text" name="skillsLanguages" placeholder="JavaScript, Java, Python" required />
+                </label>
+                <label>
+                  Frameworks
+                  <input type="text" name="skillsFrameworks" placeholder="React, Node.js, Bootstrap" />
+                </label>
+                <label>
+                  Tools
+                  <input type="text" name="skillsTools" placeholder="Git, Postman, VS Code" />
+                </label>
+                <label>
+                  Databases
+                  <input type="text" name="skillsDatabases" placeholder="MySQL, MongoDB" />
+                </label>
+                <label>
+                  Soft skills
+                  <input type="text" name="skillsSoft" placeholder="Communication, Teamwork" />
+                </label>
+              </div>
+            </div>
+
+            <div class="profile-section">
+              <h3>Projects</h3>
+              <p class="helper">Add 1–3 projects. Focus on features and impact.</p>
+              <div class="project-list" data-project-list></div>
+              <button type="button" class="btn secondary" data-project-add>Add project</button>
+            </div>
+
+            <div class="profile-section">
+              <h3>Certifications (optional)</h3>
+              <div class="field-grid">
+                <label>
+                  Certifications
+                  <textarea
+                    name="certifications"
+                    rows="3"
+                    placeholder="Course / Certificate - Issuer - Month Year"
+                  ></textarea>
+                </label>
+                <label>
+                  Achievements (optional)
+                  <textarea name="achievements" rows="3" placeholder="Hackathons, awards, ranks..."></textarea>
+                </label>
+              </div>
+            </div>
+
+            <div class="profile-section">
+              <h3>Uploaded resume</h3>
+              <p class="helper">Upload an existing resume for placement team reference. PDF, DOC, or DOCX is recommended.</p>
+              <div class="resume-upload">
+                <label class="resume-drop">
+                  <span>Choose resume file</span>
+                  <input type="file" data-resume-upload accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" />
+                </label>
+                <div class="resume-file" data-resume-file>
+                  <strong>No resume uploaded</strong>
+                  <span>Accepted formats: PDF, DOC, DOCX</span>
+                </div>
+                <div class="resume-actions">
+                  <button type="button" class="btn secondary" data-resume-download disabled>Download uploaded resume</button>
+                  <button type="button" class="btn secondary" data-resume-remove disabled>Remove resume</button>
+                </div>
+              </div>
+            </div>
+
+            <p class="form-note" data-profile-note role="status"></p>
+          </form>
+        </section>
+      </section>
+    </main>
+
+    <footer>
+      <span>arkplacements</span>
+      <span>Placement and recruitment support</span>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="candidate.js"></script>
+  </body>
+</html>

@@ -1,0 +1,7 @@
+node_modules/
+deploy/
+server.log
+server-out.log
+server-err.log
+.env
+.DS_Store

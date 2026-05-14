@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Employer Sign Up | arkplacements</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="index.html#top" aria-label="arkplacements home">
+        <span class="brand-mark">A</span>
+        <span>arkplacements</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="openings.html">Jobs</a>
+        <a href="services.html">Services</a>
+        <a href="process.html">Process</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <a class="header-action" href="employer.html">Employer login</a>
+    </header>
+
+    <main>
+      <section class="candidate-hero employer-hero">
+        <div>
+          <p class="eyebrow">Employer sign up</p>
+          <h1>Create your employer account.</h1>
+          <p>
+            Register your hiring team to manage requirements, shortlists,
+            interview schedules, and offer-stage follow-ups.
+          </p>
+        </div>
+        <form class="auth-panel" data-employer-signup-form>
+          <h2>Sign up</h2>
+          <label>
+            Company name
+            <input type="text" name="companyName" placeholder="Company name" required />
+          </label>
+          <label>
+            Contact person
+            <input type="text" name="contactPerson" placeholder="HR / Hiring manager name" required />
+          </label>
+          <label>
+            Work email
+            <input type="email" name="email" placeholder="hr@company.com" required />
+          </label>
+          <label>
+            Phone
+            <input type="text" name="phone" placeholder="+91 ..." required />
+          </label>
+          <label>
+            Password
+            <input type="password" name="password" placeholder="Create password" minlength="6" required />
+          </label>
+          <div class="auth-actions">
+            <button type="submit">Create account</button>
+            <a class="auth-secondary-button" href="employer.html">Back to login</a>
+          </div>
+          <p class="auth-note" data-employer-signup-note>
+            Your employer account is stored locally in this browser for this demo site.
+          </p>
+        </form>
+      </section>
+    </main>
+
+    <footer>
+      <span>arkplacements</span>
+      <span>Placement and recruitment support</span>
+    </footer>
+
+    <script src="employer-signup.js"></script>
+  </body>
+</html>

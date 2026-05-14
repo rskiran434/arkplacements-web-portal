@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin | arkplacements</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="index.html#top" aria-label="arkplacements home">
+        <span class="brand-mark">A</span>
+        <span>arkplacements</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="openings.html">Jobs</a>
+        <a href="services.html">Services</a>
+        <a href="process.html">Process</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <a class="header-action" href="admin.html">Admin login</a>
+    </header>
+
+    <main>
+      <section class="admin-hero">
+        <div>
+          <p class="eyebrow">Admin</p>
+          <h1>Manage the live job feed.</h1>
+          <p>
+            Posted jobs power the Jobs page, Current focus roles, and Talent
+            pipeline card automatically.
+          </p>
+        </div>
+        <form class="auth-panel" data-admin-login>
+          <h2>Admin login</h2>
+          <label>
+            Email
+            <input type="email" name="email" placeholder="admin@arkplacements.com" required />
+          </label>
+          <label>
+            Password
+            <input type="password" name="password" placeholder="Enter password" required />
+          </label>
+          <button type="submit">Sign in</button>
+          <p class="auth-note" data-admin-note>Demo login: admin@arkplacements.com / admin123</p>
+        </form>
+      </section>
+
+      <section class="admin-workspace" data-admin-workspace hidden>
+        <div class="dashboard-top">
+          <div>
+            <p class="eyebrow">Backend feed</p>
+            <h2>Post or edit jobs</h2>
+          </div>
+          <button type="button" data-admin-logout>Sign out</button>
+        </div>
+
+        <div class="admin-grid">
+          <form class="admin-job-form" data-admin-job-form>
+            <input type="hidden" name="id" />
+            <label>
+              Job title
+              <input type="text" name="title" placeholder="Frontend Developer" required />
+            </label>
+            <label>
+              Type
+              <input type="text" name="type" placeholder="Hybrid" required />
+            </label>
+            <label>
+              Meta
+              <input type="text" name="meta" placeholder="React | 2 yrs | Ready in 15 days" required />
+            </label>
+            <label>
+              Description
+              <textarea name="description" rows="4" placeholder="Short job summary" required></textarea>
+            </label>
+            <label>
+              Initials
+              <input type="text" name="initials" placeholder="FD" maxlength="3" />
+            </label>
+            <label>
+              Match %
+              <input type="number" name="match" min="0" max="100" value="80" />
+            </label>
+            <label>
+              Tone
+              <select name="tone">
+                <option value="default">Default</option>
+                <option value="mint">Mint</option>
+                <option value="coral">Coral</option>
+              </select>
+            </label>
+            <div class="admin-actions">
+              <button type="submit">Save job</button>
+              <button type="button" data-admin-reset>Clear</button>
+            </div>
+            <p class="form-note" data-admin-status></p>
+          </form>
+
+          <div class="admin-job-list" data-admin-job-list aria-label="Admin job list"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>arkplacements</span>
+      <span>Placement and recruitment support</span>
+    </footer>
+
+    <script src="admin.js"></script>
+  </body>
+</html>

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Candidate Sign Up | arkplacements</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="index.html#top" aria-label="arkplacements home">
+        <span class="brand-mark">A</span>
+        <span>arkplacements</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="openings.html">Jobs</a>
+        <a href="services.html">Services</a>
+        <a href="process.html">Process</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <a class="header-action" href="candidate.html">Candidate login</a>
+    </header>
+
+    <main>
+      <section class="candidate-hero">
+        <div>
+          <p class="eyebrow">Candidate sign up</p>
+          <h1>Create your candidate account.</h1>
+          <p>
+            Register once, then complete your fresher profile, upload your
+            resume, and generate a new resume inside the candidate workspace.
+          </p>
+        </div>
+        <form class="auth-panel" data-candidate-signup-form>
+          <h2>Sign up</h2>
+          <label>
+            Full name
+            <input type="text" name="fullName" placeholder="Your name" required />
+          </label>
+          <label>
+            Email
+            <input type="email" name="email" placeholder="you@example.com" required />
+          </label>
+          <label>
+            Phone
+            <input type="text" name="phone" placeholder="+91 ..." required />
+          </label>
+          <label>
+            Password
+            <input type="password" name="password" placeholder="Create password" minlength="6" required />
+          </label>
+          <div class="auth-actions">
+            <button type="submit">Create account</button>
+            <a class="auth-secondary-button" href="candidate.html">Back to login</a>
+          </div>
+          <p class="auth-note" data-candidate-signup-note>
+            Your account is stored locally in this browser for this demo site.
+          </p>
+        </form>
+      </section>
+    </main>
+
+    <footer>
+      <span>arkplacements</span>
+      <span>Placement and recruitment support</span>
+    </footer>
+
+    <script src="candidate-signup.js"></script>
+  </body>
+</html>
