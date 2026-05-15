@@ -1,4 +1,6 @@
 const http = require("node:http");
+const https = require("node:https");
+const crypto = require("node:crypto");
 const fs = require("node:fs/promises");
 const path = require("node:path");
 
@@ -11,6 +13,11 @@ const useDynamoJobs = jobsBackend === "dynamodb" || Boolean(dynamoJobsTable);
 const adminEmail = process.env.ADMIN_EMAIL || "admin@arkplacements.com";
 const adminPassword = process.env.ADMIN_PASSWORD || "admin123";
 const adminToken = process.env.ADMIN_TOKEN || "ark-admin-demo-token";
+const paymentGateway = String(process.env.PAYMENT_GATEWAY || "razorpay").toLowerCase();
+const razorpayKeyId = process.env.RAZORPAY_KEY_ID || "";
+const razorpayKeySecret = process.env.RAZORPAY_KEY_SECRET || "";
+const paymentAmountInr = Math.max(1, Number(process.env.PAYMENT_AMOUNT_INR || 499));
+const paymentDescription = process.env.PAYMENT_DESCRIPTION || "arkplacements candidate profile activation";
 let dynamoDocumentClient;
 let dynamoCommands;
 
@@ -37,6 +44,7 @@ const readJsonBody = async (req) => {
 };
 
 const createId = () => `job-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+const createReceiptId = () => `ark-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
 
 const normalizeJob = (job) => ({
   id: job.id || createId(),
@@ -143,8 +151,107 @@ const deleteDynamoJob = async (id) => {
 
 const isAdminRequest = (req) => req.headers["x-admin-token"] === adminToken;
 
+const requestRazorpayOrder = (order) => new Promise((resolve, reject) => {
+  const auth = Buffer.from(`${razorpayKeyId}:${razorpayKeySecret}`).toString("base64");
+  const body = JSON.stringify(order);
+  const request = https.request({
+    hostname: "api.razorpay.com",
+    path: "/v1/orders",
+    method: "POST",
+    headers: {
+      Authorization: `Basic ${auth}`,
+      "Content-Type": "application/json",
+      "Content-Length": Buffer.byteLength(body)
+    }
+  }, (response) => {
+    const chunks = [];
+    response.on("data", (chunk) => chunks.push(chunk));
+    response.on("end", () => {
+      const responseBody = Buffer.concat(chunks).toString("utf8");
+      let data;
+
+      try {
+        data = JSON.parse(responseBody);
+      } catch {
+        data = { error: { description: responseBody || "Invalid Razorpay response" } };
+      }
+
+      if (response.statusCode >= 200 && response.statusCode < 300) {
+        resolve(data);
+      } else {
+        reject(new Error(data.error?.description || "Could not create Razorpay order"));
+      }
+    });
+  });
+
+  request.on("error", reject);
+  request.write(body);
+  request.end();
+});
+
+const verifyRazorpaySignature = ({ razorpay_order_id, razorpay_payment_id, razorpay_signature }) => {
+  if (!razorpay_order_id || !razorpay_payment_id || !razorpay_signature || !razorpayKeySecret) {
+    return false;
+  }
+
+  const expected = crypto
+    .createHmac("sha256", razorpayKeySecret)
+    .update(`${razorpay_order_id}|${razorpay_payment_id}`)
+    .digest("hex");
+
+  const received = Buffer.from(String(razorpay_signature));
+  const expectedBuffer = Buffer.from(expected);
+  return received.length === expectedBuffer.length && crypto.timingSafeEqual(expectedBuffer, received);
+};
+
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, `http://${req.headers.host}`);
+
+  if (url.pathname === "/api/payments/config") {
+    send(res, 200, JSON.stringify({
+      gateway: paymentGateway,
+      enabled: paymentGateway === "razorpay" && Boolean(razorpayKeyId && razorpayKeySecret),
+      keyId: razorpayKeyId,
+      amountInr: paymentAmountInr,
+      currency: "INR",
+      description: paymentDescription
+    }), "application/json; charset=utf-8");
+    return;
+  }
+
+  if (url.pathname === "/api/payments/order" && req.method === "POST") {
+    if (paymentGateway !== "razorpay" || !razorpayKeyId || !razorpayKeySecret) {
+      send(res, 503, JSON.stringify({ error: "Payment gateway is not configured" }), "application/json; charset=utf-8");
+      return;
+    }
+
+    try {
+      const order = await requestRazorpayOrder({
+        amount: paymentAmountInr * 100,
+        currency: "INR",
+        receipt: createReceiptId(),
+        notes: {
+          service: "candidate-profile",
+          brand: "arkplacements"
+        }
+      });
+      send(res, 201, JSON.stringify(order), "application/json; charset=utf-8");
+    } catch (error) {
+      send(res, 502, JSON.stringify({ error: error.message || "Could not create payment order" }), "application/json; charset=utf-8");
+    }
+    return;
+  }
+
+  if (url.pathname === "/api/payments/verify" && req.method === "POST") {
+    try {
+      const body = await readJsonBody(req);
+      const verified = verifyRazorpaySignature(body);
+      send(res, verified ? 200 : 400, JSON.stringify({ verified }), "application/json; charset=utf-8");
+    } catch {
+      send(res, 400, JSON.stringify({ verified: false }), "application/json; charset=utf-8");
+    }
+    return;
+  }
 
   if (url.pathname === "/api/talent-pipeline" || url.pathname === "/api/jobs") {
     try {

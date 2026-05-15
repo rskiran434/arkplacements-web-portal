@@ -12,7 +12,12 @@ Set these in Elastic Beanstalk Configuration > Software > Environment properties
 - `NODE_ENV=production`
 - `JOBS_BACKEND=dynamodb`
 - `DYNAMODB_JOBS_TABLE=ArkJobs`
-- `AWS_REGION=ap-south-1`
+- `AWS_REGION=us-east-1`
+- `PAYMENT_GATEWAY=razorpay`
+- `RAZORPAY_KEY_ID`
+- `RAZORPAY_KEY_SECRET`
+- `PAYMENT_AMOUNT_INR`
+- `PAYMENT_DESCRIPTION`
 
 Do not use the demo defaults in production.
 
@@ -29,13 +34,14 @@ Do not use the demo defaults in production.
 Install and configure AWS CLI + EB CLI locally, then run:
 
 ```powershell
-eb init arkplacements-portal --platform node.js --region ap-south-1
+eb init arkplacements-portal --platform node.js --region us-east-1
 eb create arkplacements-prod
-eb setenv ADMIN_EMAIL=admin@arkplacements.com ADMIN_PASSWORD=<secure-password> ADMIN_TOKEN=<secure-random-token> NODE_ENV=production JOBS_BACKEND=dynamodb DYNAMODB_JOBS_TABLE=ArkJobs AWS_REGION=ap-south-1
+eb setenv ADMIN_EMAIL=admin@arkplacements.com ADMIN_PASSWORD=<secure-password> ADMIN_TOKEN=<secure-random-token> NODE_ENV=production JOBS_BACKEND=dynamodb DYNAMODB_JOBS_TABLE=ArkJobs AWS_REGION=us-east-1 PAYMENT_GATEWAY=razorpay RAZORPAY_KEY_ID=<razorpay-key-id> RAZORPAY_KEY_SECRET=<razorpay-key-secret> PAYMENT_AMOUNT_INR=499 PAYMENT_DESCRIPTION="arkplacements candidate profile activation"
 eb deploy
 ```
 
 See `AWS_DYNAMODB_SETUP.md` before deploying with DynamoDB enabled.
+See `PAYMENT_GATEWAY_SETUP.md` before enabling online payments.
 
 ## Production notes
 

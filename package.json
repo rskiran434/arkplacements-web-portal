@@ -10,7 +10,7 @@
   },
   "scripts": {
     "start": "node server.js",
-    "check": "node --check server.js && node --check script.js && node --check admin.js && node --check candidate.js && node --check candidate-signup.js && node --check employer-signup.js && node --check college-signup.js"
+    "check": "node --check server.js && node --check script.js && node --check admin.js && node --check candidate.js && node --check candidate-signup.js && node --check employer-signup.js && node --check college-signup.js && node --check payment.js"
   },
   "engines": {
     "node": ">=22"

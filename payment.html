@@ -33,15 +33,25 @@
           <p class="eyebrow">Candidate payment</p>
           <h1>Complete payment to continue.</h1>
           <p>
-            Scan the QR code to complete payment, then continue to your
-            candidate workspace.
+            Pay online through the secure gateway or scan the QR code, then
+            continue to your candidate workspace.
           </p>
         </div>
 
-        <section class="payment-card" aria-label="Payment QR code">
+        <section class="payment-card" aria-label="Candidate payment">
+          <div class="gateway-box">
+            <span>Profile activation</span>
+            <strong data-payment-amount>Checking gateway...</strong>
+            <p data-payment-status>Preparing secure payment options.</p>
+            <button class="btn primary" type="button" data-pay-online disabled>
+              Pay online
+            </button>
+          </div>
+
           <div class="qr-preview">
             <img src="assets/payment-qr.jpg" alt="Payment QR code" />
           </div>
+
           <div class="payment-actions">
             <a class="btn primary" href="candidate.html">Continue to profile</a>
           </div>
@@ -54,5 +64,7 @@
       <span>Placement and recruitment support</span>
     </footer>
 
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <script src="payment.js"></script>
   </body>
 </html>

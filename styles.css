@@ -1208,6 +1208,39 @@ h3 {
   box-shadow: var(--shadow);
 }
 
+.gateway-box {
+  display: grid;
+  gap: 10px;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+}
+
+.gateway-box span {
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.gateway-box strong {
+  font-size: 34px;
+  line-height: 1.05;
+}
+
+.gateway-box p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.gateway-box .btn {
+  width: 100%;
+  cursor: pointer;
+  font: inherit;
+}
+
 .qr-preview {
   display: grid;
   min-height: 280px;
